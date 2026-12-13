@@ -10,6 +10,7 @@
 #include "Camera.h"
 #include "DMAudio.h"
 #include "GenericGameStorage.h"
+#include "PCSave.h"
 #include "ControllerConfig.h"
 #include "FileMgr.h"
 #include "CdStream.h"
@@ -1762,6 +1763,8 @@ main(int, char *[])
 	// options are saved and the game loads them when it opens" - only ever
 	// had its write half. The file is gta_vc.set, which is the OPTIONS file
 	// and is separate from the story slots (GTAVCsf*.b).
+	// Initialize GameCube story save directory.
+	C_PcSave::SetSaveDirectory(_psGetUserFilesFolder());
 	FrontEndMenuManager.LoadSettings();
 	{
 		FILE *f = fopen("dvd:/benchmark.txt", "r");
