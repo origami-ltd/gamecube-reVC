@@ -27,6 +27,14 @@ NormalizeGameCubePath(const char *path, const char *currentDirectory)
 	if(path == NULL)
 		return NULL;
 
+// Preserve Memory Card paths: they are handled by the mc: device.
+if (strncmp(path, "mc:/", 4) == 0) {
+        char *normalized = (char *)malloc(strlen(path) + 1);
+        if (normalized != NULL)
+                strcpy(normalized, path);
+        return normalized;
+}
+
 	bool absolute = IsGameCubeDvdPath(path) || IsGameCubePathSeparator(path[0]);
 	if(strchr(path, ':') != NULL && !IsGameCubeDvdPath(path))
 		return NULL;

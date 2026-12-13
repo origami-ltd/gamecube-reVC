@@ -19,7 +19,7 @@ C_PcSave PcSaveHelper;
 void
 C_PcSave::SetSaveDirectory(const char *path)
 {
-#if defined ANDROID
+#if defined(ANDROID) || defined(RW_GAMECUBE)
 	sprintf(DefaultPCSaveFileName, "%s/%s", path, "GTAVCsf");
     debug("SetSaveDirectory: %s", DefaultPCSaveFileName);
 #else
@@ -60,7 +60,7 @@ C_PcSave::SaveSlot(int32 slot)
 				nErrorCode = SAVESTATUS_ERR_SAVE_CLOSE;
 			return 0;
 		}
-
+		CFileMgr::CloseFile(file);   // GenericSave failed; make sure the file is released (a second close is harmless)
 		return 2;
 	}
 	PcSaveHelper.nErrorCode = SAVESTATUS_ERR_SAVE_CREATE;

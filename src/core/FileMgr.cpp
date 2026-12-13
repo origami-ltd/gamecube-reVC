@@ -322,8 +322,7 @@ myfeof(int fd)
 {
 	if(!myfvalid(fd))
 		return 1;	// an unopened file is at its end, not readable forever
-	return feof(myfiles[fd].file);
-//	return ferror(myfiles[fd].file);
+	return feof(myfiles[fd].file) || ferror(myfiles[fd].file);
 }
 
 
